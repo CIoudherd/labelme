@@ -325,13 +325,8 @@ def main() -> None:
                 "--notes-file",
                 str(notes_file),
             )
-        files = [
-            installer,
-            output / "SHA256SUMS.txt",
-            output / (installer.name + ".sig"),
-            output / "build_info.json",
-            output / "appcast.xml",
-        ]
+        # Signing and build metadata stay local; the updater reads the signature
+        # from the updates branch's appcast, not from release attachments.
         gh(
             "release",
             "upload",
@@ -339,7 +334,7 @@ def main() -> None:
             "--repo",
             repository,
             "--clobber",
-            *map(str, files),
+            str(installer),
         )
         gh("release", "edit", tag, "--repo", repository, "--draft=false", "--latest")
     published = api(f"repos/{repository}/releases/tags/{tag}")
