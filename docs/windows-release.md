@@ -93,17 +93,21 @@ just test
 conda run -n labelme-build python tools/windows/release.py publish
 ```
 
-脚本会使用 `custom-v版本号` 标签，在 **CIoudherd/labelme** 中创建草稿 Release，上传：
+脚本会使用 `custom-v版本号` 标签，在 **CIoudherd/labelme** 中创建草稿 Release，
+只上传 `LabelmeCustom-版本号-Setup.exe`。Release 页面仅保留三个下载项：
 
 - `LabelmeCustom-版本号-Setup.exe`
-- 安装包 Ed25519 签名 `.sig`
-- `SHA256SUMS.txt`
-- `build_info.json`
-- `appcast.xml`
+- GitHub 自动生成的 `Source code (zip)`
+- GitHub 自动生成的 `Source code (tar.gz)`
 
-附件齐全后才发布 Release，并最后更新 `updates` 分支的固定更新清单：
+`SHA256SUMS.txt`、`build_info.json`、安装包签名 `.sig` 和 `appcast.xml` 仍在本地
+`dist\custom\版本号` 生成，用于校验和追溯，不作为 Release 附件上传。
+安装包上传成功后才发布 Release，并最后更新 `updates` 分支的固定更新清单：
 
 `https://raw.githubusercontent.com/CIoudherd/labelme/updates/appcast.xml`
+
+更新清单内包含安装包下载地址、大小和 Ed25519 签名；客户端直接读取该清单验证安装包，
+无需单独下载 `.sig`、哈希或构建信息附件。
 
 GitHub 自动提供该 tag 的源码 ZIP/TAR；根目录 LICENSE 和这些源码对应本次安装包。
 不要覆盖已发布版本的附件；需要修正时递增定制版本。
