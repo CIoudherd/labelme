@@ -32,6 +32,11 @@ AppMutex=LabelmeCustom.Running
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "chinesesimp"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 
+[InstallDelete]
+; This directory contains only bundled runtime files. Recreate it so removed
+; dependencies and old *.dist-info metadata cannot shadow the new build.
+Type: filesandordirs; Name: "{app}\_internal"
+
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 

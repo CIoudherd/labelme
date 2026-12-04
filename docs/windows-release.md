@@ -127,6 +127,7 @@ conda run -n labelme-build python tools/windows/release.py publish --feed-only
 
 后续每次启动自动读取自己的清单；确认更新后，WinSparkle 下载并验证安装包。
 Labelme 正常关闭、等待后台保存完成后，安装程序等待旧进程退出，沿用旧目录安装并重新启动。
+安装程序会重新创建仅存放打包运行库的 `_internal` 目录，避免旧依赖或版本元数据残留。
 取消关闭时不会开始安装；模型、标注和 `~/.labelmerc` 保留。
 
 “不再自动提示”会写入 `~/.labelmerc` 的 `custom_update_check: false`。
