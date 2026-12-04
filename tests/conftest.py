@@ -20,6 +20,7 @@ import pytest
 from osam import _registry
 from PySide6 import QtWidgets
 from PySide6.QtCore import QEvent
+from PySide6.QtCore import QLocale
 from PySide6.QtCore import Qt
 from PySide6.QtCore import QTimer
 from PySide6.QtCore import QUrl
@@ -37,6 +38,14 @@ import labelme.__main__
 import labelme._core._image_codec
 
 pytest_plugins = ("pytester",)
+
+
+@pytest.fixture(autouse=True)
+def _english_system_locale(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Assertions use source-language strings. A host's Windows display language
+    # must not install a translator into the shared QApplication during tests.
+    # Locale-specific tests can still override this fixture's default.
+    monkeypatch.setattr(QLocale, "system", lambda: QLocale("en_US"))
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:  # noqa: GR005 -- pluggy calls hooks positionally

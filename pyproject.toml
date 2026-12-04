@@ -29,6 +29,7 @@ dependencies = [
   "matplotlib>=3.7",
   "natsort>=7.1.0",
   "numpy>=1.24",
+  "packaging>=26.1",
   "onnxruntime>=1.23.2,<1.29",
   "osam>=0.12.1,<0.13",
   # WebGPU's runtime needs Apple Silicon and macOS 14 (Darwin 23) on Macs.
@@ -57,12 +58,16 @@ replacement = '](https://github.com/wkentaro/labelme/blob/main/\1)'
 [tool.hatch.version]
 source = "vcs"
 
+[tool.hatch.version.raw-options]
+git_describe_command = "git describe --dirty --tags --long --match v[0-9]*"
+
 # Generated datasets and README images make up most of examples/; the
 # scripts and their annotated inputs stay, since tests/unit/examples runs them.
 [tool.hatch.build.targets.sdist]
 exclude = ["examples/*/data_dataset_*", "examples/*/.readme"]
 
 [dependency-groups]
+windows-build = ["pyinstaller==6.22.3", "cryptography>=51.0.1"]
 dev = [
   "ipython",
   "mdformat>=0.7",

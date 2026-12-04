@@ -1,0 +1,44 @@
+---
+name: Release Labelme Custom for Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: labelme-custom-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'CIoudherd/labelme' && github.ref == 'refs/heads/custom'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          python-version: '3.12'
+      - uses: extractions/setup-just@4a174aa1487e2bcb3f86a8fe24a05361a4f4fff1
+      - name: Install build and test dependencies
+        run: uv sync --frozen --group windows-build
+      - name: Run tests
+        run: just test
+        env:
+          PYTEST_XDIST_AUTO_NUM_WORKERS: '4'
+          MPLBACKEND: agg
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Build Windows installer
+        run: uv run --group windows-build python tools/windows/build.py
+      - name: Validate frozen application
+        shell: pwsh
+        run: |
+          $version = (Get-Content labelme/_custom/build_info.json | ConvertFrom-Json).version
+          $process = Start-Process "dist/custom/$version/Labelme/Labelme.exe" -ArgumentList '--self-test', "$PWD/build/frozen-smoke.json" -Wait -PassThru -WindowStyle Hidden
+          Get-Content build/frozen-smoke.json
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+      - name: Publish signed installer and update feed
+        run: uv run --group windows-build python tools/windows/release.py publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELME_CUSTOM_ED25519_KEY: ${{ secrets.LABELME_CUSTOM_ED25519_KEY }}

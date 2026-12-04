@@ -272,7 +272,7 @@ def _resolve_config_source(
     sys.exit(1)
 
 
-def main() -> None:
+def main(*, custom: bool = False) -> None:
     parser = argparse.ArgumentParser(prog="labelme")
     parser.add_argument("--version", "-V", action="store_true", help="show version")
     parser.add_argument(
@@ -372,7 +372,12 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.version:
-        print(f"{__appname__} {__version__}")
+        if custom:
+            from ._custom.identity import VERSION  # noqa: PLC0415
+
+            print(f"{__appname__} {VERSION} (Labelme {__version__})")
+        else:
+            print(f"{__appname__} {__version__}")
         sys.exit(0)
 
     _setup_loguru(logger_level=args.logger_level.upper())
@@ -482,8 +487,16 @@ def main() -> None:
         sys.exit(0)
 
     with contextlib.redirect_stderr(new_target=_LoggerIO()):
+        updater = None
+        if custom:
+            from ._custom.controller import UpdateController  # noqa: PLC0415
+
+            updater = UpdateController(window=win)
+            app.aboutToQuit.connect(updater.shutdown)
         win.show()
         win.raise_()
+        if updater is not None:
+            updater.start()
         sys.exit(app.exec())
 
 
