@@ -1,7 +1,7 @@
 # Labelme Custom：开发、发布与安装
 
 本项目使用自己的 GitHub Releases 发布 Windows 安装包。源码位于
-`E:\Project\labelme`，应用默认安装到 `E:\Apps\Labelme Custom`。
+`E:\Projects\labelme`，应用默认安装到 `E:\Apps\Labelme Custom`。
 程序每次启动检查一次更新，运行期间不做周期检查；“帮助”菜单提供手动检查和启动检查开关。
 
 ## 一次性准备
@@ -10,7 +10,7 @@
 `gh`、Inno Setup 7，以及项目依赖、PyInstaller 和 cryptography。应用使用者无需安装这些工具。
 
 ```powershell
-cd E:\Project\labelme
+cd E:\Projects\labelme
 conda run -n labelme-build python -m pip install -e . pyinstaller==6.22.3 cryptography pytest pytest-qt pytest-xdist hypothesis uv rust-just
 ```
 
