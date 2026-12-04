@@ -66,6 +66,7 @@ just test
 git switch custom
 git merge --no-ff feature/你的功能分支
 git push origin custom
+conda run -n labelme-build python -m pip install --no-deps -e .
 conda run -n labelme-build python tools/windows/build.py
 ```
 
@@ -80,6 +81,7 @@ just test
 ```
 
 安装包位于 `dist\custom\版本号\LabelmeCustom-版本号-Setup.exe`。
+每次合并上游后重新执行可编辑安装，以刷新包版本元数据；`--no-deps` 会保留已准备好的依赖。
 同目录包含程序目录、构建信息及 SHA-256。不要在构建后再修改代码或合并提交；
 发布脚本会检查构建时提交与当前 HEAD 一致，确保安装包与对应源码可追溯。
 
