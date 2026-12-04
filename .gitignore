@@ -3,6 +3,7 @@
 /dist/
 /*.egg-info/
 *.py[cdo]
+__pycache__/
 
 # Test / lint caches
 /.cache/
