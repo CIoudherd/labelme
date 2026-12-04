@@ -3,12 +3,12 @@
   <channel>
     <title>Labelme Custom</title>
     <item>
-      <title>Labelme Custom 1.0.0</title>
-      <sparkle:version>1.0.0</sparkle:version>
-      <description>Labelme Custom 首次发布：提供 Windows 安装程序、桌面快捷方式、启动时更新提醒、手动检查更新和保留配置的覆盖升级。基于上游源码构建，保留原有自动保存与标注功能。
+      <title>Labelme Custom 1.0.1</title>
+      <sparkle:version>1.0.1</sparkle:version>
+      <description>修复覆盖升级后旧运行库和包版本元数据残留的问题，确保程序及新保存的标注使用本次构建的版本信息。保留用户配置、标注和模型缓存。继续提供启动时更新提醒、手动检查更新和签名验证后的自动安装重启。
 </description>
-      <pubDate>Fri, 04 Dec 2026 05:42:17 +0000</pubDate>
-      <enclosure url="https://github.com/CIoudherd/labelme/releases/download/custom-v1.0.0/LabelmeCustom-1.0.0-Setup.exe" length="146349597" type="application/octet-stream" sparkle:edSignature="7fMMqwsLatBFhq55HIaS5w3SkT55DEjzJTLVzkMSHDC9MNpOwS4mqOcAp/ijEkTdMTj/TOSQn8FclSSP88PdAg==" sparkle:os="windows-x64" />
+      <pubDate>Fri, 04 Dec 2026 06:04:37 +0000</pubDate>
+      <enclosure url="https://github.com/CIoudherd/labelme/releases/download/custom-v1.0.1/LabelmeCustom-1.0.1-Setup.exe" length="146350133" type="application/octet-stream" sparkle:edSignature="jXwqkfs2r9dSKIiW6+oFdFPk8o1YOo8J+t/jsetyJ79LhfSU5jyi1TbqaXOlfya9orWRpbbud2AjaLweOhTkCg==" sparkle:os="windows-x64" />
     </item>
   </channel>
 </rss>
